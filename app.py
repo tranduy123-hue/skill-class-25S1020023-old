@@ -7,6 +7,13 @@ lop = [
 ]
 
 
+def tim_lop(ma_lop):
+    for item in lop:
+        if item["ma"] == ma_lop:
+            return item
+    return None
+
+
 def dang_ky(ma_lop, ma_sv):
     pass
 
