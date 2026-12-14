@@ -15,7 +15,14 @@ def tim_lop(ma_lop):
 
 
 def dang_ky(ma_lop, ma_sv):
-    pass
+    lop_dk = tim_lop(ma_lop)
+    if lop_dk is None:
+        return False
+    ds_sv = lop_dk["ds_sv"]
+    if ma_sv in ds_sv or len(ds_sv) >= lop_dk["si_so"]:
+        return False
+    ds_sv.append(ma_sv)
+    return True
 
 
 def xem_lop():
