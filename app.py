@@ -35,7 +35,13 @@ def xem_lop():
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    nguon = tim_lop(lop_cu)
+    if nguon is None or ma_sv not in nguon["ds_sv"]:
+        return False
+    if not dang_ky(lop_moi, ma_sv):
+        return False
+    nguon["ds_sv"].remove(ma_sv)
+    return True
 
 
 if __name__ == "__main__":
