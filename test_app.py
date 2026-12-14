@@ -18,3 +18,16 @@ class TestLop(unittest.TestCase):
         self.assertIs(app.dang_ky("L01", "SV2"), True)
         self.assertIs(app.dang_ky("L01", "SV3"), False)
         self.assertEqual(app.lop[0]["ds_sv"], ["SV1", "SV2"])
+
+    @patch("builtins.print")
+    def test_xem_lop(self, output):
+        self.assertEqual(app.xem_lop(), 0)
+        output.reset_mock()
+        app.dang_ky("L01", "SV1")
+        app.dang_ky("L02", "SV1")
+        self.assertEqual(app.xem_lop(), 80000)
+        self.assertEqual(output.call_count, 3)
+        for item, count in zip(app.lop, [1, 1, 0]):
+            output.assert_any_call(
+                f"{item['ma']} - {item['ten']}: {count}/{item['si_so']}"
+            )
